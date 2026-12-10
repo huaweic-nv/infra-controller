@@ -21,8 +21,13 @@ re-ingest it.
 
 If the host still has an Instance, Reset waits for every attached DPU to
 acknowledge Admin networking before deleting the Instance and releasing
-its network resources. An unreachable DPU can keep Reset waiting
-indefinitely. A started Reset cannot be canceled.
+its remaining network resources. Retained Service VPC interfaces also
+require placement withdrawal, required network acknowledgements, and DPF
+chain isolation. A Service VPC interface's allocations are released
+after the DPUs recorded for that interface confirm this cleanup, even if
+another DPU has not acknowledged Admin networking. An unreachable DPU or
+unavailable DPF observer can keep Reset waiting indefinitely. A started
+Reset cannot be canceled.
 
 ## OPTIONS
 
